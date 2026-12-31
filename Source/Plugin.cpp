@@ -340,9 +340,9 @@ struct Canvas : Component, private Timer {
     hit("key", 2, { 1780, 340, 90, 60 }); hit("scale", 2, { 1870, 340, 170, 60 });
     button(452, 113, 60, 44, [this] { auto now = p.state.copyState(); p.state.replaceState(p.other.createCopy()); p.other = now; });
     button(523, 113, 44, 44, [this] { p.undo.undo(); }); button(568, 113, 44, 44, [this] { p.undo.redo(); });
-    button(912, 113, 355, 44, [this] { PopupMenu m; const char* n[] { "Lead Vocal - Warm & Present", "Bright Pop Vocal", "Wide Harmony Stack" };
+    button(912, 113, 355, 44, [this, self = Component::SafePointer<Canvas>(this)] { PopupMenu m; const char* n[] { "Lead Vocal - Warm & Present", "Bright Pop Vocal", "Wide Harmony Stack" };
       for (int i = 0; i < 3; ++i) m.addItem(i + 1, n[i], true, i == current);
-      m.showMenuAsync({}, [safe = Component::SafePointer<Canvas>(this)](int r) { if (safe != nullptr && r > 0) safe->preset(r - 1); }); });
+      m.showMenuAsync({}, [self](int r) { if (self != nullptr && r > 0) self.getComponent()->preset(r - 1); }); });
     button(1128, 113, 42, 44, [this] { file(true); }); button(1181, 113, 42, 44, [this] { file(false); });
     button(1244, 113, 44, 44, [this] { preset(current - 1); }); button(1290, 113, 44, 44, [this] { preset(current + 1); });
     button(2508, 1022, 56, 56, [this] { if (auto* e = findParentComponentOfClass<AudioProcessorEditor>()) e->setSize(e->getWidth() > 1500 ? 1288 : 1932, e->getWidth() > 1500 ? 552 : 828); });
